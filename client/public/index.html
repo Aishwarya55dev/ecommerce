@@ -1,0 +1,213 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <title>E-Commerce Landing Page</title>
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+<!-- NAVBAR -->
+<nav class="navbar">
+    <h2 class="logo">ShopEase</h2>
+    <ul class="nav-links">
+        <li><a href="#">Home</a></li>
+        <li><a href="#">Products</a></li>
+        <li><a href="#">Categories</a></li>
+        <li><a href="#">Contact</a></li>
+    </ul>
+    <div class="auth-buttons">
+        <button class="login">Login</button>
+        <button class="signup">Sign Up</button>
+    </div>
+</nav>
+
+<!-- HERO SECTION -->
+<section class="hero">
+    
+</section>
+<!-- CONTENT BELOW HERO -->
+<section class="hero-text">
+    <div class="container">
+        <h1>Shop Smart, Shop Fast</h1>
+        <p>Discover the best deals on top products</p>
+        <button class="cta">Shop Now</button>
+    </div>
+</section>
+<!-- PRODUCT SHOWCASE -->
+<section class="products">
+    <h2>Featured Products</h2>
+    <!-- SEARCH & FILTER -->
+<div class="product-controls">
+    <input 
+        type="text" 
+        id="searchInput" 
+        placeholder="Search products..."
+    >
+
+    <select id="categoryFilter">
+        <option value="all">All Categories</option>
+        <option value="electronics">Electronics</option>
+        <option value="fashion">Fashion</option>
+        <option value="footwear">Footwear</option>
+    </select>
+</div>
+
+
+    <div class="product-grid">
+        <div class="product-card" data-name="smart watch" data-category="electronics">
+            <img src="smartwatch.webp" alt="Smart Watch">
+            <h3>Smart Watch</h3>
+            <p>₹2,999</p>
+            <button>Add to Cart</button>
+        </div>
+
+        <div class="product-card" data-name="wireless headphones" data-category="electronics">
+            <img src="wirelessheadphone.webp" alt="Wireless Headphones">
+            <h3>Wireless Headphones</h3>
+            <p>₹1,999</p>
+            <button>Add to Cart</button>
+        </div>
+
+        <div class="product-card" data-name="running shoes" data-category="footwear">
+            <img src="runningshoes.webp" alt="Running Shoes">
+            <h3>Running Shoes</h3>
+            <p>₹3,499</p>
+            <button>Add to Cart</button>
+        </div>
+        <div class="product-card" data-name="dress" data-category="fashion">
+            <img src="fashiondress.png" alt="fashion">
+            <h3>Short Dresses</h3>
+            <p>₹1,499</p>
+            <button>Add to Cart</button>
+        </div>
+        <div class="product-card hidden-product" data-name="fitness smart watch" data-category="electronics">
+            <img src="fitnesswatch.webp" alt="Fitness Watch">
+            <h3>Fitness Watch</h3>
+            <p>₹3,499</p>
+            <button>Add to Cart</button>
+        </div>
+    </div>
+</section>
+        <div class="product-card hidden-product" data-name="fitness smart watch" data-category="electronics">
+            <img src="fitnesswatch.png" alt="Fitness Watch">
+            <h3>Fitness Watch</h3>
+            <p>₹3,499</p>
+            <button>Add to Cart</button>
+        </div>
+
+        <div class="product-card hidden-product"
+     data-name="bluetooth speaker electronics"
+     data-category="electronics">
+    <img src="speaker.png" alt="Bluetooth Speaker">
+    <h3>Bluetooth Speaker</h3>
+    <p>₹2,299</p>
+    <button>Add to Cart</button>
+</div>
+
+<div class="product-card hidden-product"
+     data-name="wireless earbuds electronics"
+     data-category="electronics">
+    <img src="earbuds.png" alt="Wireless Earbuds">
+    <h3>Wireless Earbuds</h3>
+    <p>₹1,799</p>
+    <button>Add to Cart</button>
+</div>
+
+<div class="product-card hidden-product"
+     data-name="men casual shirt fashion"
+     data-category="fashion">
+    <img src="shirt.png" alt="Men Casual Shirt">
+    <h3>Men Casual Shirt</h3>
+    <p>₹1,299</p>
+    <button>Add to Cart</button>
+</div>
+
+<div class="product-card hidden-product"
+     data-name="women summer dress fashion"
+     data-category="fashion">
+    <img src="dress.png" alt="Women Summer Dress">
+    <h3>Women Summer Dress</h3>
+    <p>₹2,099</p>
+    <button>Add to Cart</button>
+</div>
+<div class="product-card hidden-product"
+     data-name="sports sneakers footwear"
+     data-category="footwear">
+    <img src="sneakers.png" alt="Sports Sneakers">
+    <h3>Sports Sneakers</h3>
+    <p>₹2,899</p>
+    <button>Add to Cart</button>
+</div>
+
+<div class="product-card hidden-product"
+     data-name="men casual shoes footwear"
+     data-category="footwear">
+    <img src="casualshoes.png" alt="Casual Shoes">
+    <h3>Men Casual Shoes</h3>
+    <p>₹2,499</p>
+    <button>Add to Cart</button>
+</div>
+
+
+<!-- FOOTER -->
+<footer>
+    <p>© 2026 ShopEase. All Rights Reserved.</p>
+</footer>
+<script>
+    const hero = document.querySelector(".hero");
+
+    const banners = [
+        "banner1.jpg",
+        "banner2.jpg",
+    ];
+
+    let current = 0;
+
+    setInterval(() => {
+        current = (current + 1) % banners.length;
+        hero.style.backgroundImage = `url(${banners[current]})`;
+    }, 4000); // changes every 4 seconds
+</script>
+<script>
+    const searchInput = document.getElementById("searchInput");
+    const categoryFilter = document.getElementById("categoryFilter");
+    const productCards = document.querySelectorAll(".product-card");
+
+    function filterProducts() {
+        const searchValue = searchInput.value.toLowerCase();
+        const selectedCategory = categoryFilter.value;
+        const isSearching = searchValue.length > 0;
+
+        productCards.forEach(card => {
+            const productName = card.dataset.name;
+            const productCategory = card.dataset.category;
+            const isHidden = card.classList.contains("hidden-product");
+
+            const matchesSearch = productName.includes(searchValue);
+            const matchesCategory =
+                selectedCategory === "all" ||
+                productCategory === selectedCategory;
+
+            // LOGIC
+            if (!isSearching && isHidden) {
+                // default state: keep extra products hidden
+                card.style.display = "none";
+            } 
+            else if (matchesSearch && matchesCategory) {
+                card.style.display = "block";
+            } 
+            else {
+                card.style.display = "none";
+            }
+        });
+    }
+
+    searchInput.addEventListener("input", filterProducts);
+    categoryFilter.addEventListener("change", filterProducts);
+</script>
+
+
+</body>
+</html>
